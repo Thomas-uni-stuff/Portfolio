@@ -102,7 +102,7 @@ class MusicNote {
     }
   }
 
-  void displayBox(boolean boolVal1, boolean boolVal2) {
+  void displayBox(boolean boolVal1, boolean boolVal2) {  //Takes two boolean values, one that checks whether the artist box needs to be displayed, the other checks for fps 
     if (boolVal1 == true) {
       fill(360);
       rect(width-100, 0, 100, 20);

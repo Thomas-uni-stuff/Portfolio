@@ -20,7 +20,7 @@ class UserManual {
     text("But first a quick breakdown of what my project even displays:", 750, 320);
     textSize(20);
     text("My project displays a breakdown of the artists I've listened to during the month of October", 750, 345);
-    text("I'm displaying the number of total streams for each day, as well as my top 5 artists for those days", 750, 365);
+    text("I'm collecting the total number of streams for each day, who my top 5 artists are and their respective streams", 750, 365);
     textSize(25);
     text("The start-up page is a simple, statisitcal visualisation (don't worry I have more creative ways of displaying my data)", 750, 415);
     textSize(20);
@@ -34,7 +34,7 @@ class UserManual {
     textSize(25);
     text("If you press 2, you'll open the MusicNote part of the program", 750, 615);
     textSize(20);
-    text("- Here I am displaying my streams for each artist with a colour coded music note, which moves across the screen continously", 750, 640);
+    text("- Here I am displaying my total streams for each artist with a colour coded music note, which moves across the screen continously", 750, 640);
     text("- I display 3 'Levels' at once, and you can toggle between each level with the UP arrow and DOWN arrow keys", 750, 665);
     text("- You can also press 'o' to open a display window, which shows the artists currently displayed in descending order, and 'p' for the framerate", 750, 690);
     textSize(15);

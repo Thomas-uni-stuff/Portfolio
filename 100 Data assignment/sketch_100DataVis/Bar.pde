@@ -38,12 +38,11 @@ class Bar {
     aStreams = streams;
     tStreams = total;
     artistIDs = ids;
-    for (int i=0; i<artists.length; i++){
+    for (int i=0; i<artists.length; i++) {
       int tempIDs[] = int(split(artistIDs[i], '/'));
-      for (int n=0; n<tempIDs.length; n++){
-        if(uniqueIDs.contains(tempIDs[n])){
-        }
-        else{
+      for (int n=0; n<tempIDs.length; n++) {
+        if (uniqueIDs.contains(tempIDs[n])) {
+        } else {
           uniqueIDs.add(tempIDs[n]);
         }
       }
@@ -62,6 +61,9 @@ class Bar {
   }
 
   void artistDisplay() {    //method that draws box which displays the artist names that appear in each bar
+    int mouseAdd = 10;
+    int textAdd = 20;
+    float addY = 20;
     drawBox = false;    //Initialises drawBox to false
     for (int i=0; i<tStreams.length; i++) {
       boxLen = int(tStreams[i])*8;
@@ -80,17 +82,24 @@ class Bar {
       if (mouseX > artistNames.size() * 45) {
         counter = 0;    //prevents the program from crashing if mouse position exceeds last bar that is displayed, prevents overflow in artistNames
       }
+      if (mouseX > 999) {  //If mouseX is greater than 999 mouseAdd and textAdd are changed so that the display box is positioned on the left hand side of the cursor
+        mouseAdd = -160;
+        textAdd = -150;
+      }
+      if (mouseY > 800){  //If mouseY is greater than 800, addY is changed so that the box is displayed 60 pixels higher, making it easier to view bars that are at a lower Y level
+        addY = -60;
+      }
     }
     rectPosX = 10;
     if (drawBox == true) {    //if statment only produces a rectangle if the mouse is within the correct areas of the screen, dictated by drawBox being true
       fill(360, 200);
-      rect(mouseX, mouseY, 150, 120);
+      rect(mouseX + mouseAdd, mouseY + (addY - 20), 150, 120);
       fill(0);
-      text(artistNames.get(listPos), mouseX + 10, mouseY + 20);
-      text(artistNames.get(listPos+1), mouseX + 10, mouseY + 40);
-      text(artistNames.get(listPos+2), mouseX + 10, mouseY + 60);
-      text(artistNames.get(listPos+3), mouseX + 10, mouseY + 80);
-      text(artistNames.get(listPos+4), mouseX + 10, mouseY + 100);
+      text(artistNames.get(listPos), mouseX + textAdd, mouseY + addY);
+      text(artistNames.get(listPos+1), mouseX + textAdd, mouseY + addY + 20);
+      text(artistNames.get(listPos+2), mouseX + textAdd, mouseY + addY + 40);
+      text(artistNames.get(listPos+3), mouseX + textAdd, mouseY + addY + 60);
+      text(artistNames.get(listPos+4), mouseX + textAdd, mouseY + addY + 80);
     }
   }
 
