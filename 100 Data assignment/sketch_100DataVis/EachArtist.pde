@@ -72,6 +72,13 @@ class EachArtist {
   ArrayList<Integer> getEachArtistStreams() {    //Allows populated eachArtistStreams ArrayList to be shared across multiple classes
     return eachArtistStreams;
   }
+  
+    void resetTable(){
+    for(int i=0; i<colourFlags.length; i++){
+      colourFlags[i] = false;
+    }
+    counter = 0;
+  }
 
   void handleClick() {    //Method checks where mouse is and is connected to mouseClicked method in main class, so that it runs every time mouse is pressed
     float xPos = 0;
@@ -93,10 +100,9 @@ class EachArtist {
   }
   
   void handleKeyPressed() {
-    for(int i=0; i<colourFlags.length; i++){
-      colourFlags[i] = false;
+    if (key == BACKSPACE){
+      resetTable();
     }
-    counter = 0;
   }
 
   void createBox() {
@@ -156,13 +162,6 @@ class EachArtist {
       ballCordsX[i] = ballCordsX[i] + vxs[i];
       ballCordsY[i] = ballCordsY[i] + vys[i];
     }
-  }
-  
-  void resetTable(){
-    for(int i=0; i<colourFlags.length; i++){
-      colourFlags[i] = false;
-    }
-    counter = 0;
   }
 
   void draw() {
