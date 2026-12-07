@@ -13,8 +13,8 @@ class EachArtist {
   ArrayList<Float> artistApps = new ArrayList<Float>();    //Stores the total number of appearances by each artist during October
   float ballCordsX[];
   float ballCordsY[];
-  float vxs[];
-  float vys[];
+  float vxs[];  //x velocities for respective balls
+  float vys[];  //y velocities for respective balls
   int ballSize;
   int counter;
   String artistStreams[];
@@ -58,23 +58,23 @@ class EachArtist {
       eachArtistStreams.add(streamsCounter);    //streamsCounter is added to the eachArtistStreams arrayList, so that it creates a parallel arrayList to uniqueArtists
       artistApps.add(appearanceCounter);
     }
-    for (int b=0; b<uniqueArtists.size(); b++) {  //Initialises each velocity for each artist dependant on number of apperances 
+    for (int b=0; b<uniqueArtists.size(); b++) {  //Initialises each velocity for each artist dependant on number of apperances
       vxs[b] = artistApps.get(b)/2;
       vys[b] = artistApps.get(b)/2;
     }
     colourFlags = new boolean[uniqueArtists.size()];    //initialises colourFlags with all false values
   }
-  
+
   ArrayList<String> getUniqueArtists() {    //This method allows populated uniqueArtist to be shared across multiple classes, so it does not need to be initialised within each individual class
     return uniqueArtists;
   }
-  
+
   ArrayList<Integer> getEachArtistStreams() {    //Allows populated eachArtistStreams ArrayList to be shared across multiple classes
     return eachArtistStreams;
   }
-  
-    void resetTable(){
-    for(int i=0; i<colourFlags.length; i++){
+
+  void resetTable() {
+    for (int i=0; i<colourFlags.length; i++) {
       colourFlags[i] = false;
     }
     counter = 0;
@@ -84,23 +84,23 @@ class EachArtist {
     float xPos = 0;
     int yPos = 0;
     counter = 0;
-    for (int i=0; i<uniqueArtists.size(); i++) {
-      if (xPos > width-1) {
+    for (int i=0; i<uniqueArtists.size(); i++) {  //loops through to check wheter mouse is over a box when it is pressed
+      if (xPos > width-1) {  //if the end of one row is reached, yPos is updated to check the row below
         yPos = yPos + 40;
         xPos = 0;
       }
       if (mouseX >= xPos && mouseX <= xPos + 150 && mouseY >= yPos && mouseY <= yPos + 40) {
-        colourFlags[i] = !colourFlags[i];
+        colourFlags[i] = !colourFlags[i];  //inverts colourFlags so that if it is pressed, it is set to not being pressed, and vice versa
       }
       if (colourFlags[i] == true) {
         counter = counter + 1;    //counts the number of artists boxes currently active in the program
       }
-      xPos = xPos + 150;
+      xPos = xPos + 150;  //upates xPos before each increment so that the next box on the x axis can be checked
     }
   }
-  
+
   void handleKeyPressed() {
-    if (key == BACKSPACE){
+    if (key == BACKSPACE) {
       resetTable();
     }
   }

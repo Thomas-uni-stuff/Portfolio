@@ -68,10 +68,10 @@ class MusicNote {
       }
     }
     if (key == 'o' || key == 'O') {
-      doDisplay = !doDisplay;
+      doDisplay = !doDisplay;  //reverses doDisplay every time o is pressed, creating a switch
     }
     if (key == 'p' || key == 'P') {
-      displayFPS = !displayFPS;
+      displayFPS = !displayFPS;  //does the same for fps when p is pressed
     }
   }
 
@@ -79,7 +79,7 @@ class MusicNote {
     int brightness = 30;    //determines the brightness of the music notes depending on the level they are in (upper levels = more bright, lower levels = less bright)
     int tempPointer = 0;
     float noteColour = 0;
-    int counter = 1;
+    int counter = 1;  //counter checks how many loops has been made, so that the conditional statement is met when counter is equal to the equivalent streaming values in eachArtistStreams
     float size = 20;
     int loopChecker = 2;  //loop checker ensures loop does not go out of bounds of eachArtistStreams
     tempPointer = pointer + 2;
@@ -90,7 +90,7 @@ class MusicNote {
       tint(noteColour, 100, brightness);
       image(note, xCords.get(i), yCords.get(i), size, size);  //creates note in position according to cords created in populateArrays
       if (counter == eachArtistStreams.get(tempPointer) && loopChecker > 0) {  //Checks whether counter value is equal to the number of streams in the position tempPointer is pointing to
-        brightness = brightness*2;
+        brightness = brightness*2;  //changes all values so that the next level is displayed as larger, and brighter than the previous one, creating an illusion of depth
         tempPointer = tempPointer - 1;
         counter = 1;
         size = size*2;
@@ -128,10 +128,10 @@ class MusicNote {
   }
 
   void moveNotes() {
-    for (int i=0; i<xCords.size(); i++) {
+    for (int i=0; i<xCords.size(); i++) {  //loops through and moves the position by the random vxs/vys values initialised in populateArrays
       xCords.set(i, xCords.get(i) + vxs.get(i));
       yCords.set(i, yCords.get(i) + vys.get(i));
-      if (xCords.get(i) < -100) {
+      if (xCords.get(i) < -100) {  //if the x cordinates move past -100, the respective note is moved the same position but on the other side of the canvans meaning it continously moves across the screen
         xCords.set(i, xCords.get(i)+ (width + 100));
         yCords.set(i, -yCords.get(i)+height);
       }

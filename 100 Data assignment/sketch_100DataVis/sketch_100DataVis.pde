@@ -43,7 +43,7 @@ enum ScreenMode {  //enum value used to determine which class the user is curren
     USER_MANUAL
 }
 
-ScreenMode currentMode = ScreenMode.BAR;
+ScreenMode currentMode = ScreenMode.BAR;  //initialises currentMode to ScreenMode.Bar, so start up screen displays Bar class
 
 void mouseClicked() {
   eachArtist.handleClick();    //Connects the main program with eachArtist, so that the mouse click can be registered inside the eachArtist class
